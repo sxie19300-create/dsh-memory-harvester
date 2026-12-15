@@ -1,0 +1,55 @@
+{
+  "contract": "legacy-minimal-memory",
+  "contractVersion": 1,
+  "verified": false,
+  "topLevel": {
+    "required": ["version", "records"],
+    "optional": ["meta", "exportedAt", "stats"],
+    "recordsKey": "records",
+    "versionValue": 1
+  },
+  "record": {
+    "required": ["id", "kind", "text", "scope", "status", "createdAt"],
+    "optional": [
+      "keywords",
+      "importance",
+      "confidence",
+      "workspace",
+      "updatedAt",
+      "hits",
+      "provenance",
+      "supersedes",
+      "supersededBy",
+      "expiresAt",
+      "expiredAt",
+      "tags"
+    ],
+    "requiredWhen": { "workspace": { "field": "scope", "equals": "workspace" } },
+    "types": {
+      "id": "string",
+      "kind": "string",
+      "text": "string",
+      "scope": "string",
+      "workspace": "string",
+      "status": "string",
+      "createdAt": "number",
+      "updatedAt": "number",
+      "importance": "number",
+      "confidence": "number",
+      "keywords": "array",
+      "provenance": "array",
+      "supersedes": "array",
+      "supersededBy": "string",
+      "expiresAt": "number",
+      "expiredAt": "number"
+    },
+    "status": { "active": "active", "superseded": "superseded", "retired": "retired" },
+    "importance": { "scale": "1-5", "min": 1, "max": 5 },
+    "confidence": { "scale": "0-1", "min": 0, "max": 1, "confirmedAt": 1 }
+  },
+  "notes": [
+    "createdAt/updatedAt are epoch milliseconds (unverified).",
+    "status/kind/importance/confidence enums and the confirmed-record signal are unverified; a sanitized sample must confirm them before --write is allowed (--ack-unverified-contract).",
+    "Deletion may be physical; if a deleted/tombstone marker exists it must be added to this contract before use."
+  ]
+}

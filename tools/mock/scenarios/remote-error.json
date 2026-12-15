@@ -1,0 +1,10 @@
+{
+  "name": "remote-error",
+  "description": "Stage 2C anomaly: provider returns HTTP 500 for the first call (single attempt, no retry).",
+  "responses": [
+    {
+      "status": 500,
+      "delay_ms": 50
+    }
+  ]
+}

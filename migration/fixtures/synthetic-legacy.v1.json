@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "exportedAt": 1789000000000,
+  "meta": {
+    "synthetic": true,
+    "generator": "dsh-memory-harvester/migration/fixtures",
+    "note": "Hand-written SYNTHETIC sample. It contains no real data. The fake API key, the fake e-mail address and the C:\\Users\\<user>\\... paths are deliberate scanner targets, not credentials or personal data. One fixed --now (1790000000000) is used by tools/stage3/run-dryrun.mjs so expiry handling is deterministic. Only mem_0001 and mem_0002 carry confidence 1 (the conservative confirmedAt threshold); every other record must land in the inbox."
+  },
+  "stats": {
+    "legacyVersion": "1.0-synthetic",
+    "recordCount": 29
+  },
+  "records": [
+    {
+      "id": "mem_0001",
+      "kind": "fact",
+      "text": "The demo project ships a single release note per version and keeps it terse.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000000000,
+      "importance": 4,
+      "confidence": 1,
+      "tags": ["release", "style"],
+      "keywords": ["changelog"],
+      "provenance": ["session:synthetic-001"],
+      "hits": 3
+    },
+    {
+      "id": "mem_0002",
+      "kind": "decision",
+      "text": "The demo project uses pnpm with one lockfile at the repository root.",
+      "scope": "workspace",
+      "workspace": "D:/work/demo-project/",
+      "status": "active",
+      "createdAt": 1789000100000,
+      "importance": 5,
+      "confidence": 1,
+      "tags": ["tooling"]
+    },
+    {
+      "id": "mem_0003",
+      "kind": "preference",
+      "text": "Formatting: two-space indentation and no semicolons in TypeScript sources.",
+      "scope": "workspace",
+      "workspace": "D:\\work\\demo-project",
+      "status": "active",
+      "createdAt": 1789000200000,
+      "updatedAt": 1789000250000,
+      "importance": 3,
+      "confidence": 0.9,
+      "tags": ["format"]
+    },
+    {
+      "id": "mem_0004",
+      "kind": "fact",
+      "text": "Old release note style that was later corrected by mem_0001.",
+      "scope": "global",
+      "status": "superseded",
+      "supersededBy": "mem_0001",
+      "createdAt": 1788000000000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0005",
+      "kind": "fact",
+      "text": "Old formatting rule that points at a newer record via supersededBy only.",
+      "scope": "global",
+      "status": "active",
+      "supersededBy": "mem_0003",
+      "createdAt": 1788000100000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0006",
+      "kind": "preference",
+      "text": "Retired preference about tab indentation.",
+      "scope": "global",
+      "status": "retired",
+      "createdAt": 1788000200000,
+      "importance": 2,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0007",
+      "kind": "note",
+      "text": "Temporary note that expires before the run time.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1788000300000,
+      "expiresAt": 1789500000000,
+      "importance": 2,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0008",
+      "kind": "note",
+      "text": "Another expired note, this one uses the expiredAt field.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1788000400000,
+      "expiredAt": 1789600000000,
+      "importance": 2,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0009",
+      "kind": "fact",
+      "text": "   \n\t  ",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1788000500000,
+      "importance": 2,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0010",
+      "kind": "fact",
+      "text": "the demo project ships a single release note per version and keeps it terse. ",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000300000,
+      "importance": 4,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0011",
+      "kind": "episode",
+      "text": "Unknown kind must be rejected instead of being coerced to note.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000400000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0012",
+      "kind": "fact",
+      "text": "A session scope cannot be mapped onto the target scope contract.",
+      "scope": "session:synthetic-001",
+      "status": "active",
+      "createdAt": 1789000500000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0013",
+      "kind": "fact",
+      "text": "This record has no status field at all.",
+      "scope": "global",
+      "createdAt": 1789000600000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0014",
+      "kind": "fact",
+      "text": 42,
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000700000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0015",
+      "kind": "fact",
+      "text": "Low confidence fact that must go to the review inbox instead of a formal scope.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000800000,
+      "importance": 3,
+      "confidence": 0.4
+    },
+    {
+      "id": "mem_0016",
+      "kind": "rule",
+      "text": "Rules are never auto-promoted; a human reviews them in the inbox.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789000900000,
+      "importance": 4,
+      "confidence": 0.99
+    },
+    {
+      "id": "mem_0017",
+      "kind": "state",
+      "text": "State records are never auto-promoted either, even with high confidence.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001000000,
+      "importance": 3,
+      "confidence": 1
+    },
+    {
+      "id": "mem_0018",
+      "kind": "fact",
+      "text": "The demo smoke test used sk-example-0000000000000000 as its API key.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001100000,
+      "importance": 4,
+      "confidence": 0.95
+    },
+    {
+      "id": "mem_0019",
+      "kind": "preference",
+      "text": "Notes live in C:\\Users\\<user>\\projects\\demo\\notes.txt and are mailed to example.user@example.com.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001200000,
+      "importance": 3,
+      "confidence": 0.9,
+      "tags": ["files"]
+    },
+    {
+      "id": "mem_0020",
+      "kind": "decision",
+      "text": "Decision that supersedes an older fact; the relation itself cannot be imported.",
+      "scope": "global",
+      "status": "active",
+      "supersedes": ["mem_0001"],
+      "createdAt": 1789001300000,
+      "importance": 4,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0021",
+      "kind": "fact",
+      "text": "Workspace scoped record without a workspace path.",
+      "scope": "workspace",
+      "status": "active",
+      "createdAt": 1789001400000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0001",
+      "kind": "fact",
+      "text": "Duplicate id of mem_0001 must be rejected, not merged.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001500000,
+      "importance": 3,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0023",
+      "kind": "preference",
+      "text": "Preference with confidence below the conservative confirmation threshold.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001600000,
+      "importance": 3,
+      "confidence": 0.6
+    },
+    {
+      "id": "mem_0024",
+      "kind": "fact",
+      "text": "Record with messy tags to exercise tag merge, truncation and the 16-tag budget.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001700000,
+      "importance": 4,
+      "confidence": 1,
+      "tags": ["alpha", "alpha", "  beta  ", "this-is-a-very-long-legacy-tag-that-exceeds-the-sixty-four-character-limit-ok"],
+      "keywords": ["gamma"]
+    },
+    {
+      "id": "mem_0025",
+      "kind": "fact",
+      "text": "Dedupe pair content: keep the earliest createdAt, not the earliest input index.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001900000,
+      "importance": 4,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0026",
+      "kind": "fact",
+      "text": "Dedupe pair content: keep the earliest createdAt, not the earliest input index. ",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789001800000,
+      "importance": 4,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0027",
+      "kind": "fact",
+      "text": "The demo project ships a single release note per version and keeps it terse.",
+      "scope": "workspace",
+      "workspace": "D:\\work\\demo-project\\",
+      "status": "active",
+      "createdAt": 1789002000000,
+      "importance": 4,
+      "confidence": 1
+    },
+    {
+      "id": "mem_0028",
+      "kind": "note",
+      "text": "A note whose expiry is still in the future stays in the pipeline.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789002100000,
+      "expiresAt": 1795000000000,
+      "importance": 2,
+      "confidence": 0.9
+    },
+    {
+      "id": "mem_0029",
+      "kind": "fact",
+      "text": "Legacy config had password = \"hunter2example\" hardcoded in a sample file.",
+      "scope": "global",
+      "status": "active",
+      "createdAt": 1789002200000,
+      "importance": 2,
+      "confidence": 0.9
+    }
+  ]
+}

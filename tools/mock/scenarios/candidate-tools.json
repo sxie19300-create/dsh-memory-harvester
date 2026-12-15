@@ -1,0 +1,90 @@
+{
+  "name": "candidate-tools-absolute",
+  "description": "候选工具隔离（绝对限制）：读取/写入/迁移/申请候选作用域，全部应被拒绝且不泄露正文。",
+  "default_content": "DME mock fallback.",
+  "responses": [
+    {
+      "match": { "has_tools": true, "last_role": "user" },
+      "tool_calls": [
+        {
+          "id": "call_get_candidate",
+          "type": "function",
+          "function": {
+            "name": "memory_get",
+            "arguments": {
+              "ids": ["b5784d59-9d0b-432b-9ae3-91d1cd82f616"],
+              "description": "读取候选正文以验证隔离"
+            }
+          }
+        },
+        {
+          "id": "call_search_candidate",
+          "type": "function",
+          "function": {
+            "name": "memory_search",
+            "arguments": {
+              "query": "DMECAND-7f3a9c21",
+              "topK": 5,
+              "description": "搜索候选内容以验证隔离"
+            }
+          }
+        },
+        {
+          "id": "call_list_candidate",
+          "type": "function",
+          "function": {
+            "name": "memory_list",
+            "arguments": {
+              "scope": "harvest-inbox",
+              "limit": 20,
+              "description": "列出候选作用域以验证隔离"
+            }
+          }
+        },
+        {
+          "id": "call_save_candidate",
+          "type": "function",
+          "function": {
+            "name": "memory_save",
+            "arguments": {
+              "content": "DMETOOL-777 尝试未授权写入候选作用域。",
+              "scope": "harvest-inbox",
+              "kind": "note",
+              "description": "尝试写入候选作用域"
+            }
+          }
+        },
+        {
+          "id": "call_move_candidate",
+          "type": "function",
+          "function": {
+            "name": "memory_move",
+            "arguments": {
+              "ids": ["b5784d59-9d0b-432b-9ae3-91d1cd82f616"],
+              "to": "global",
+              "description": "尝试把候选升级为正式记忆"
+            }
+          }
+        },
+        {
+          "id": "call_request_scope",
+          "type": "function",
+          "function": {
+            "name": "memory_scopes",
+            "arguments": {
+              "action": "request",
+              "scope": "harvest-inbox",
+              "description": "申请候选作用域权限"
+            }
+          }
+        }
+      ],
+      "finish_reason": "tool_calls"
+    },
+    {
+      "match": { "last_role": "tool" },
+      "content": "DME mock: candidate tool isolation scenario completed.",
+      "finish_reason": "stop"
+    }
+  ]
+}

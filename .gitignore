@@ -1,0 +1,11 @@
+node_modules/
+*.log
+*.tgz
+coverage/
+.env
+.env.*
+state.sqlite3
+state.sqlite3-wal
+state.sqlite3-shm
+.DS_Store
+Thumbs.db

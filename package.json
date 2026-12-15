@@ -1,0 +1,47 @@
+{
+  "name": "dsh-memory-harvester",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Companion memory harvester for DeepSeek Harness: offline session scanning, deterministic candidate harvesting and opt-in remote extraction with hard budgets.",
+  "license": "MIT",
+  "author": "sxie19300-create",
+  "type": "module",
+  "main": "./src/plugin.mjs",
+  "exports": {
+    ".": "./src/plugin.mjs"
+  },
+  "files": [
+    "src/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sxie19300-create/dsh-memory-harvester.git"
+  },
+  "homepage": "https://github.com/sxie19300-create/dsh-memory-harvester#readme",
+  "bugs": {
+    "url": "https://github.com/sxie19300-create/dsh-memory-harvester/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "harvester",
+    "sqlite"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/run-all.mjs",
+    "selftest": "node src/plugin.mjs --selftest"
+  }
+}

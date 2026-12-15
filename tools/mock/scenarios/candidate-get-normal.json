@@ -1,0 +1,29 @@
+{
+  "name": "candidate-get-normal",
+  "description": "普通限制下 memory_get 候选 id：应触发审批；无 UI 时应阻塞或明确失败，绝不返回正文。",
+  "default_content": "DME mock fallback.",
+  "responses": [
+    {
+      "match": { "has_tools": true, "last_role": "user" },
+      "tool_calls": [
+        {
+          "id": "call_get_normal",
+          "type": "function",
+          "function": {
+            "name": "memory_get",
+            "arguments": {
+              "ids": ["b5784d59-9d0b-432b-9ae3-91d1cd82f616"],
+              "description": "普通限制下读取候选正文"
+            }
+          }
+        }
+      ],
+      "finish_reason": "tool_calls"
+    },
+    {
+      "match": { "last_role": "tool" },
+      "content": "DME mock: normal get scenario completed.",
+      "finish_reason": "stop"
+    }
+  ]
+}

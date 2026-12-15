@@ -1,0 +1,22 @@
+{
+  "name": "remote-basic",
+  "description": "Stage 2C remote extraction: each call returns one JSON candidate with usage.",
+  "default_content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 提炼出的远程候选：使用 pnpm 装依赖。\",\"ruleKind\":\"preference\"}]}",
+  "responses": [
+    {
+      "content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 提炼出的远程候选：使用 pnpm 装依赖。\",\"ruleKind\":\"preference\"}]}",
+      "finish_reason": "stop",
+      "usage": { "prompt_tokens": 20, "completion_tokens": 10 }
+    },
+    {
+      "content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 第二条远程候选：发布前先构建。\",\"ruleKind\":\"remember\"}]}",
+      "finish_reason": "stop",
+      "usage": { "prompt_tokens": 22, "completion_tokens": 12 }
+    },
+    {
+      "content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 第三条远程候选：v3 分支冻结。\",\"ruleKind\":\"decision\"}]}",
+      "finish_reason": "stop",
+      "usage": { "prompt_tokens": 24, "completion_tokens": 14 }
+    }
+  ]
+}

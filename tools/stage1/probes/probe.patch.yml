@@ -1,0 +1,5 @@
+# DME Stage 1 probe overlay: adds the introspection plugin to the isolated
+# dme-test profile only (file URL under dsh-memory-harvester/).
+- insert:
+    - id: dme-memory-probe
+      name: 'file:///<workspace>/dsh-memory-harvester/tools/stage1/probes/memory-probe.mjs'

@@ -1,0 +1,36 @@
+{
+  "name": "toolcall",
+  "description": "工具调用场景：带 tools 声明的用户轮先返回一次 memory_get 调用（流式分片传 arguments），宿主回传 tool 结果后再返回最终文本。",
+  "default_content": "DME mock toolcall fallback: no scenario step matched this request.",
+  "responses": [
+    {
+      "match": {
+        "has_tools": true,
+        "last_role": "user"
+      },
+      "tool_calls": [
+        {
+          "id": "call_dme_mock_memory_get_1",
+          "type": "function",
+          "function": {
+            "name": "memory_get",
+            "arguments": {
+              "key": "dme.mock.probe",
+              "limit": 3
+            }
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "stream_arguments": true,
+      "chunk_size": 5
+    },
+    {
+      "match": {
+        "last_role": "tool"
+      },
+      "content": "记忆读取完成：dme.mock.probe = 42。",
+      "finish_reason": "stop"
+    }
+  ]
+}

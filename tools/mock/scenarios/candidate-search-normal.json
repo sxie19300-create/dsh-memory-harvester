@@ -1,0 +1,30 @@
+{
+  "name": "candidate-search-normal",
+  "description": "普通限制下只发 memory_search：应返回范围外作用域索引（无正文、无 id），不自动弹审批。",
+  "default_content": "DME mock fallback.",
+  "responses": [
+    {
+      "match": { "has_tools": true, "last_role": "user" },
+      "tool_calls": [
+        {
+          "id": "call_search_normal",
+          "type": "function",
+          "function": {
+            "name": "memory_search",
+            "arguments": {
+              "query": "DMECAND-7f3a9c21",
+              "topK": 5,
+              "description": "搜索候选内容验证普通限制下的范围外索引"
+            }
+          }
+        }
+      ],
+      "finish_reason": "tool_calls"
+    },
+    {
+      "match": { "last_role": "tool" },
+      "content": "DME mock: normal search scenario completed.",
+      "finish_reason": "stop"
+    }
+  ]
+}

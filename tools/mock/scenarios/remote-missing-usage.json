@@ -1,0 +1,11 @@
+{
+  "name": "remote-missing-usage",
+  "description": "Stage 2C anomaly: model output omits usage; budget must settle at the reserved amount.",
+  "responses": [
+    {
+      "content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 无 usage 的远程候选。\",\"ruleKind\":\"remember\"}]}",
+      "finish_reason": "stop",
+      "omit_usage": true
+    }
+  ]
+}

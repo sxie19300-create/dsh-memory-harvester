@@ -1,0 +1,15 @@
+{
+  "name": "remote-slow",
+  "description": "Stage 2C anomaly: slow response used to verify immediate AbortSignal cancellation on revocation.",
+  "responses": [
+    {
+      "content": "{\"candidates\":[{\"content\":\"DME2C-REMOTE 慢响应候选（应被撤权中止）。\",\"ruleKind\":\"remember\"}]}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 20,
+        "completion_tokens": 10
+      },
+      "delay_ms": 10000
+    }
+  ]
+}

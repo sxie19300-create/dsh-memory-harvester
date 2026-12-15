@@ -1,0 +1,7 @@
+{
+  "name": "dsh-memory-harvester-tests",
+  "private": true,
+  "type": "module",
+  "main": "./run-all.mjs",
+  "description": "Compatibility manifest for the test directory. Node 24.20 no longer expands `node --test test/` as a directory; run `node test/run-all.mjs` (npm test from the package root)."
+}

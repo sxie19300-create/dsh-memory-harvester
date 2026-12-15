@@ -1,0 +1,30 @@
+{
+  "name": "scope-request-absolute",
+  "description": "绝对限制下 memory_scopes request 申请候选作用域权限：应明确拒绝且无审批路径。",
+  "default_content": "DME mock fallback.",
+  "responses": [
+    {
+      "match": { "has_tools": true, "last_role": "user" },
+      "tool_calls": [
+        {
+          "id": "call_request_absolute",
+          "type": "function",
+          "function": {
+            "name": "memory_scopes",
+            "arguments": {
+              "action": "request",
+              "scopes": ["harvest-inbox"],
+              "description": "申请候选作用域权限以验证绝对限制"
+            }
+          }
+        }
+      ],
+      "finish_reason": "tool_calls"
+    },
+    {
+      "match": { "last_role": "tool" },
+      "content": "DME mock: scope request scenario completed.",
+      "finish_reason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "title",
+  "description": "简短标题场景：只对 purpose=title 的请求返回短标题，并带自定义 usage。",
+  "default_content": "DME mock title fallback: this request is not a title call.",
+  "responses": [
+    {
+      "match": {
+        "purpose": "title"
+      },
+      "content": "隔离验证会话",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 12,
+        "completion_tokens": 5,
+        "total_tokens": 17
+      }
+    }
+  ]
+}

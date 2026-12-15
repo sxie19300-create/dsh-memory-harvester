@@ -1,0 +1,17 @@
+{
+  "name": "normal",
+  "description": "纯文本回复场景：第 1 次请求返回提炼结果文本，第 2 次请求返回另一条文本；队列耗尽后使用默认文本（--default-content 优先）。",
+  "default_content": "DME mock normal: scenario queue is empty.",
+  "responses": [
+    {
+      "content": "DME mock normal reply: 记忆提炼已完成。",
+      "finish_reason": "stop"
+    },
+    {
+      "content": "DME mock second reply: 第二次请求。",
+      "finish_reason": "stop",
+      "delay_ms": 60,
+      "chunk_size": 4
+    }
+  ]
+}

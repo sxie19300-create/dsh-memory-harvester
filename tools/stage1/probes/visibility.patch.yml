@@ -1,0 +1,4 @@
+# Stage 1 fixture overlay: pins new-session visibility for tool-isolation tests.
+- insert:
+    - id: dme-visibility-probe
+      name: 'file:///<workspace>/dsh-memory-harvester/tools/stage1/probes/session-visibility-probe.mjs'

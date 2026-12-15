@@ -1,0 +1,14 @@
+# Stage 2A bundle patch: one independent Loader entry for the harvester plugin.
+# The entry is independent of @restregular/dsh-memory (separate plugin, separate state DB).
+# Override any config field here (Loader config -> apply(ctx, config)):
+#
+# - insert:
+#     - id: dme-harvester
+#       name: dsh-memory-harvester
+#       config:
+#         mode: scan-once
+#         dbPath: D:\path\to\harvester\state.sqlite3
+#
+- insert:
+    - id: dme-harvester
+      name: dsh-memory-harvester

@@ -1,0 +1,11 @@
+{
+  "name": "remote-invalid-json",
+  "description": "Stage 2C anomaly: model output is not parseable JSON (parse-failed, no write, watermark advances).",
+  "responses": [
+    {
+      "content": "not a json object at all",
+      "finish_reason": "stop",
+      "usage": { "prompt_tokens": 18, "completion_tokens": 4 }
+    }
+  ]
+}
